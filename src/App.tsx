@@ -149,7 +149,9 @@ export default function App() {
       <header className="site-header">
         <div className="site-container site-header-inner">
           <div className="brand-lockup">
-            <span className="brand-mark" aria-hidden="true">f.</span>
+            <span className="brand-mark" aria-hidden="true">
+              <img src="./mascot-face.png" alt="" className="brand-mark-img" />
+            </span>
             <strong>frontwork</strong>
             <span className="header-pill">Built with UI SDK</span>
           </div>
@@ -170,26 +172,29 @@ export default function App() {
 
       <main className="site-container">
         <section className="hero-section">
-          <span className="hero-eyebrow">LOCAL-FIRST DESIGN STUDIO · OPEN KIT REGISTRY</span>
-          <h1>Preview every Frontwork UI kit &amp; display font live.</h1>
-          <p className="hero-copy">
-            Browse all <strong>{totalComponents || 121}+</strong> obsidian dashboard components, agentic blocks,
-            data charts, and commercial-free display fonts — then install any kit directly inside the Frontwork desktop app in 1 click.
-          </p>
-          <div className="hero-actions">
-            <a
-              className="primary-cta lg"
-              href="https://github.com/LukaG712/Frontwork/releases/latest"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Download Frontwork (Win · Mac · Linux) ↗
-            </a>
-            <button type="button" className="secondary-cta lg" onClick={() => void handleCopySkill()}>
-              <code>npx skills add LukaG712/Frontwork</code>
-              <span>{copiedId === 'skill' ? 'Copied ✓' : 'Copy'}</span>
-            </button>
+          <div className="hero-copy-col">
+            <span className="hero-eyebrow">LOCAL-FIRST DESIGN STUDIO · OPEN KIT REGISTRY</span>
+            <h1>Preview every Frontwork UI kit &amp; display font live.</h1>
+            <p className="hero-copy">
+              Browse all <strong>{totalComponents || 121}+</strong> obsidian dashboard components, agentic blocks,
+              data charts, and commercial-free display fonts — then install any kit directly inside the Frontwork desktop app in 1 click.
+            </p>
+            <div className="hero-actions">
+              <a
+                className="primary-cta lg"
+                href="https://github.com/LukaG712/Frontwork/releases/latest"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Download Frontwork (Win · Mac · Linux) ↗
+              </a>
+              <button type="button" className="secondary-cta lg" onClick={() => void handleCopySkill()}>
+                <code>npx skills add LukaG712/Frontwork</code>
+                <span>{copiedId === 'skill' ? 'Copied ✓' : 'Copy'}</span>
+              </button>
+            </div>
           </div>
+          <img src="./mascot-leap.png" alt="Frontwork tiger mascot" className="hero-mascot-img" />
         </section>
 
         <section id="kits" className="gallery-section">
