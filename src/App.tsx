@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { Tabs, TabsIndicator, TabsList, TabsTab } from '@ui-sdk/react/tabs'
+import { resolveStudioComponent } from './studio/studioCatalog'
+import { StudioElementRenderer } from './studio/StudioElementRenderer'
 
 type KitComponent = {
   name: string
@@ -15,6 +17,8 @@ type KitComponent = {
   fontFamily?: string
   borderRadius?: number
   category?: string
+  studioComponent?: string
+  studioVariant?: string
 }
 
 type KitToken = {
@@ -275,31 +279,38 @@ export default function App() {
                 <p className="empty-msg">Loading kit components…</p>
               ) : (
                 <div className="component-grid">
-                  {filteredComponents.map((comp, idx) => (
-                    <article className="component-card" key={`${comp.name}-${idx}`}>
-                      <div className="component-stage">
-                        <div
-                          className={`component-preview type-${comp.type}`}
-                          style={{
-                            color: comp.color,
-                            backgroundColor: comp.background,
-                            borderRadius: comp.borderRadius ?? 8,
-                            fontSize: comp.fontSize ? Math.min(comp.fontSize, 20) : 13,
-                            fontWeight: comp.fontWeight ?? '500',
-                            fontFamily: comp.fontFamily,
-                            maxWidth: Math.min(comp.width, 260),
-                            minHeight: Math.min(comp.height, 84)
-                          }}
-                        >
-                          {comp.text || comp.name}
+                  {filteredComponents.map((comp, idx) => {
+                    const isStudio = Boolean(resolveStudioComponent(comp))
+                    return (
+                      <article className="component-card" key={`${comp.name}-${idx}`}>
+                        <div className={`component-stage${isStudio ? ' has-studio-preview' : ''}`}>
+                          {isStudio ? (
+                            <StudioElementRenderer item={comp} preview interactive />
+                          ) : (
+                            <div
+                              className={`component-preview type-${comp.type}`}
+                              style={{
+                                color: comp.color,
+                                backgroundColor: comp.background,
+                                borderRadius: comp.borderRadius ?? 8,
+                                fontSize: comp.fontSize ? Math.min(comp.fontSize, 20) : 13,
+                                fontWeight: comp.fontWeight ?? '500',
+                                fontFamily: comp.fontFamily,
+                                maxWidth: Math.min(comp.width, 260),
+                                minHeight: Math.min(comp.height, 84)
+                              }}
+                            >
+                              {comp.text || comp.name}
+                            </div>
+                          )}
                         </div>
-                      </div>
-                      <div className="component-meta">
-                        <strong>{comp.name}</strong>
-                        <span>{comp.category ?? comp.type} · {comp.width} × {comp.height}</span>
-                      </div>
-                    </article>
-                  ))}
+                        <div className="component-meta">
+                          <strong>{comp.name}</strong>
+                          <span>{comp.category ?? comp.type} · {comp.width} × {comp.height}</span>
+                        </div>
+                      </article>
+                    )
+                  })}
                 </div>
               )}
             </div>

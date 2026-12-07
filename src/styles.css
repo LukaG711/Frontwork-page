@@ -409,6 +409,12 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
+.component-stage.has-studio-preview {
+  min-height: 164px;
+  overflow: hidden;
+  padding: 14px;
+}
+
 .component-preview {
   padding: 8px 12px;
   white-space: pre-line;
