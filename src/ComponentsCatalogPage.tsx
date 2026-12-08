@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { isExternalLibraryItem } from './studio/ExternalLibraryRenderer'
 import { resolveStudioComponent } from './studio/studioCatalog'
 import { StudioElementRenderer } from './studio/StudioElementRenderer'
 import { IconClose, IconSearch } from './studio/studioIcons'
@@ -16,8 +17,13 @@ type KitComponent = {
   fontFamily?: string
   borderRadius?: number
   category?: string
+  astryxComponent?: string
+  astryxVariant?: string
   studioComponent?: string
   studioVariant?: string
+  externalLibrary?: string
+  externalComponent?: string
+  externalVariant?: string
 }
 
 type KitToken = {
@@ -414,7 +420,7 @@ export function ComponentsCatalogPage({ onNavigateHome }: ComponentsCatalogPageP
 
                 <div className="bui-grid">
                   {section.items.map((comp, idx) => {
-                    const isStudio = Boolean(resolveStudioComponent(comp))
+                    const isStudio = Boolean(resolveStudioComponent(comp)) || isExternalLibraryItem(comp) || Boolean(comp.astryxComponent)
                     return (
                       <article
                         className="bui-showcase-card"
@@ -453,7 +459,7 @@ export function ComponentsCatalogPage({ onNavigateHome }: ComponentsCatalogPageP
                         <div className="bui-card-caption">
                           <h3>{cleanDisplayName(comp.name)}</h3>
                           <p>
-                            {comp.width} × {comp.height} · {comp.studioComponent ?? comp.type}
+                            {comp.width} × {comp.height} · {comp.externalComponent ?? comp.astryxComponent ?? comp.studioComponent ?? comp.type}
                           </p>
                         </div>
                       </article>
@@ -494,7 +500,7 @@ export function ComponentsCatalogPage({ onNavigateHome }: ComponentsCatalogPageP
             </header>
 
             <div className="bui-modal-stage">
-              {resolveStudioComponent(inspected) ? (
+              {(resolveStudioComponent(inspected) || isExternalLibraryItem(inspected) || Boolean(inspected.astryxComponent)) ? (
                 <div style={{ width: Math.min(inspected.width, 520), maxWidth: '100%' }}>
                   <StudioElementRenderer item={inspected} interactive />
                 </div>
