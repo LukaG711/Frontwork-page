@@ -3,6 +3,14 @@
  * Ground: #08090a · Surface: #0f1012 · Hairline: rgba(255,255,255,0.08)
  * ============================================================================ */
 
+@font-face {
+  font-family: 'OpenCode';
+  src: url('./assets/fonts/OpenCode.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 .lin-page {
   min-height: 100dvh;
   background: #08090a;
